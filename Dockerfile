@@ -1,5 +1,5 @@
 # Use an official OpenJDK runtime as the base image
-FROM openjdk:17-jdk-alpine
+FROM eclipse-temurin:17-jdk-alpine
 LABEL authors="cvandalen"
 # Create a directory for the application
 WORKDIR /app
