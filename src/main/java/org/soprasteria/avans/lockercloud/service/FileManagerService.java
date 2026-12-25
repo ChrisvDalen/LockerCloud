@@ -421,7 +421,8 @@ public class FileManagerService {
         }
         String normalizedFileName = Paths.get(originalFileName).getFileName().toString(); // Normalize
 
-        Path tempPath = storageLocation.resolve(normalizedFileName + ".tmp");
+        // Unique per upload: concurrent uploads of the same name must not share a temp file
+        Path tempPath = storageLocation.resolve(normalizedFileName + "." + UUID.randomUUID() + ".tmp");
         Path finalPath = storageLocation.resolve(normalizedFileName);
 
         try (InputStream in = file.getInputStream()) {
